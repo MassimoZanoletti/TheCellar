@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -8,6 +8,7 @@ import { ApiService } from '../core/api.service';
 import { Wine, WineStatus, Zone, ZONES, zoneLabel } from '../core/models';
 
 const collator = new Intl.Collator('it', { numeric: true, sensitivity: 'base' });
+const zoneOrder = ZONES.map(zone => zone.id);
 
 /** Confronta due testi mettendo in fondo i valori vuoti. */
 function compareText(a: string | null, b: string | null): number {
@@ -19,9 +20,10 @@ function compareText(a: string | null, b: string | null): number {
   return collator.compare(left, right);
 }
 
-/** Ordinamento predefinito: nome denominazione, annata, produttore. */
+/** Ordinamento predefinito: tipologia (come nella rastrelliera), nome denominazione, annata, produttore. */
 function compareWines(a: Wine, b: Wine): number {
-  return compareText(a.denomination_name, b.denomination_name)
+  return zoneOrder.indexOf(a.zone) - zoneOrder.indexOf(b.zone)
+    || compareText(a.denomination_name, b.denomination_name)
     || compareText(a.vintage, b.vintage)
     || compareText(a.producer, b.producer)
     || compareText(a.name, b.name)
@@ -35,7 +37,7 @@ function compareDrunkWines(a: Wine, b: Wine): number {
 
 @Component({
   selector: 'app-wine-list',
-  imports: [FormsModule, RouterLink, DatePipe],
+  imports: [FormsModule, RouterLink, DatePipe, DecimalPipe],
   template: `
     <div class="page">
       <h1>{{ status === 'cellar' ? 'Cantina' : 'Vini bevuti' }} <small>{{ label() }} · {{ filtered().length }}</small></h1>
@@ -67,10 +69,10 @@ function compareDrunkWines(a: Wine, b: Wine): number {
                   <span class="wine-thumb" [class]="'zone-' + wine.zone"><i class="pi pi-image"></i></span>
                 }
                 <span class="wine-text">
-                  <strong>{{ wine.name }}</strong>
+                  <strong><span [class]="'wine-dot zone-' + wine.zone" role="img" [attr.aria-label]="zoneName(wine.zone)" [title]="zoneName(wine.zone)"></span>{{ wine.name }}</strong>
                   <span>{{ wine.producer }}</span>
                   <small>
-                    {{ wine.vintage || 's.a.' }}@if (wine.denomination) { · {{ wine.denomination }} }
+                    {{ wine.vintage || 's.a.' }}@if (wine.alcohol !== null) { · {{ wine.alcohol | number: '1.0-2' }}% vol }@if (wine.denomination || wine.denomination_name) { · {{ wine.denomination }} {{ wine.denomination_name }} }
                     @if (wine.tasting_date) { · bevuto il {{ wine.tasting_date | date: 'dd/MM/yyyy' }} }
                   </small>
                 </span>
@@ -89,6 +91,7 @@ export class WineListComponent {
   readonly api = inject(ApiService);
   private readonly route = inject(ActivatedRoute);
   readonly zones = ZONES;
+  readonly zoneName = zoneLabel;
   readonly status = this.route.snapshot.data['status'] as WineStatus;
   readonly base = this.status === 'cellar' ? '/cantina' : '/bevuti';
   readonly zone = signal<Zone | null>(null);

@@ -57,7 +57,7 @@ Nel database stanno nella colonna `specification`, separate da virgola. Il valor
 
 ### Ordinamento degli elenchi
 
-- **Cantina:** nome denominazione, annata, produttore, poi nome del vino. I valori vuoti vanno in fondo.
+- **Cantina:** tipologia (rossi, rosa, bianchi, spumanti, passiti), nome denominazione, annata, produttore, poi nome del vino. I valori vuoti vanno in fondo.
 - **Bevuti:** data di assaggio, dalla più recente. A parità di data vale l'ordine della cantina.
 
 ## Struttura del progetto

@@ -1,6 +1,6 @@
 :root {
   --bg: #1a100f; --surface: #2a1b18; --line: #4a332b; --text: #f4ece2; --muted: #b9a797; --gold: #e0b96a;
-  --rossi: #7f1d2d; --rosa: #e88fa2; --bianchi: #e6d37a; --spumanti: #c9d6a3; --passiti: #c9791f;
+  --rossi: #7f1d2d; --rosa: #e88fa2; --bianchi: #E8E35E; --spumanti: #83D435; --passiti: #c9791f;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -61,6 +61,7 @@ h1 { font-family: Georgia, serif; font-weight: 500; font-size: 1.6rem; margin: 8
 .wine-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;
   strong, span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } span { color: var(--muted); font-size: .9rem; } small { color: var(--muted); }
 }
+.wine-text .wine-dot { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; background: var(--glass); box-shadow: 0 0 0 1px #fff6; vertical-align: 1px; }
 @media (min-width: 720px) { .wine-list { grid-template-columns: 1fr 1fr; } }
 
 /* Dettaglio */
