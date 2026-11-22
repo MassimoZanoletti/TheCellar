@@ -1,0 +1,20 @@
+.shell { min-height: 100dvh; display: flex; flex-direction: column; }
+.topbar {
+  position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+  height: 52px; padding: env(safe-area-inset-top) 16px 0; background: #1a100f; border-bottom: 1px solid var(--line);
+}
+.brand { color: var(--gold); font-family: Georgia, serif; font-size: 1.2rem; text-decoration: none; display: flex; gap: 8px; align-items: center; }
+.version { align-self: flex-end; padding-bottom: 3px; color: var(--muted); font: .68rem system-ui, sans-serif; }
+.icon-btn { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; }
+.content { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.bottom-nav {
+  position: sticky; bottom: 0; z-index: 10; display: grid; grid-template-columns: 1fr 72px 1fr; align-items: center;
+  height: 62px; padding-bottom: env(safe-area-inset-bottom); box-sizing: content-box; background: #1a100f; border-top: 1px solid var(--line);
+  a { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: .75rem; text-decoration: none; }
+  a.active { color: var(--gold); }
+  i { font-size: 1.2rem; }
+  .add { width: 52px; height: 52px; margin: -18px auto 0; justify-content: center; border-radius: 50%; background: #9f1239; color: #fff; box-shadow: 0 3px 10px #0009; }
+}
+@media (min-width: 900px) {
+  .topbar, .bottom-nav { padding-inline: calc((100vw - 860px) / 2); }
+}

@@ -1,0 +1,20 @@
+<p-toast position="top-center" />
+
+<div class="shell">
+  @if (api.authenticated()) {
+    <header class="topbar">
+      <a routerLink="/" class="brand"><i class="pi pi-building-columns"></i> {{ title }} <small class="version">{{ version }}</small></a>
+      <button type="button" class="icon-btn" aria-label="Esci" (click)="logout()"><i class="pi pi-sign-out"></i></button>
+    </header>
+  }
+
+  <main class="content"><router-outlet /></main>
+
+  @if (api.authenticated()) {
+    <nav class="bottom-nav" aria-label="Navigazione principale">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><i class="pi pi-home"></i>Cantina</a>
+      <a routerLink="/vino/nuovo" class="add" aria-label="Aggiungi vino"><i class="pi pi-plus"></i></a>
+      <a routerLink="/bevuti" routerLinkActive="active"><i class="pi pi-history"></i>Bevuti</a>
+    </nav>
+  }
+</div>

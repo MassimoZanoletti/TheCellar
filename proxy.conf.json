@@ -1,0 +1,13 @@
+{
+  "/api": {
+    "target": "https://www.webporter.it",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api": "/code/thecellar/api"
+    },
+    "cookiePathRewrite": {
+      "/code/thecellar/api/": "/api/"
+    }
+  }
+}
