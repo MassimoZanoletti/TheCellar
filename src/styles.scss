@@ -69,7 +69,7 @@ h1 { font-family: Georgia, serif; font-weight: 500; font-size: 1.6rem; margin: 8
 .badge { display: inline-block; margin-right: 6px; padding: 3px 9px; border-radius: 12px; background: var(--glass); color: #1c0f0a; font-size: .78rem; font-weight: 700; }
 .badge.zone-rossi { color: #fff; } .badge.drunk { background: var(--line); color: var(--text); }
 .producer { margin: 0 0 14px; color: var(--muted); }
-.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 16px; .p-button { width: 100%; } }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 16px; .p-button { width: 100%; } > :nth-child(3) { grid-column: 1 / -1; } }
 .link-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--line);
   > div { padding: 9px 11px; background: var(--surface); min-width: 0; } .wide { grid-column: 1 / -1; }

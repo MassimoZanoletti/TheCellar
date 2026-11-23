@@ -50,6 +50,10 @@ export class ApiService {
     return this.http.post<Wine>(this.url(`wines/${id}`), wine);
   }
 
+  duplicate(id: number, copies: number, purchase_date: string | null): Observable<{ created: number }> {
+    return this.http.post<{ created: number }>(this.url(`wines/${id}/duplicate`), { copies, purchase_date });
+  }
+
   drink(id: number, tasting_date: string): Observable<Wine> {
     return this.http.post<Wine>(this.url(`wines/${id}/drink`), { tasting_date });
   }

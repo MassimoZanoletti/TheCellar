@@ -29,6 +29,7 @@ import { specificationLabel, today, Wine, zoneLabel } from '../core/models';
             <p-button label="Assaggiato" icon="pi pi-check" [disabled]="busy()" (onClick)="openDrink()" />
           }
           <a class="p-button p-button-secondary p-button-outlined link-btn" [routerLink]="['/vino', w.id, 'modifica']"><i class="pi pi-pencil"></i> Modifica</a>
+          <p-button label="Duplica" icon="pi pi-copy" severity="secondary" [outlined]="true" [disabled]="busy()" (onClick)="openDuplicate(w)" />
         </div>
 
         <dl class="facts">
@@ -57,6 +58,16 @@ import { specificationLabel, today, Wine, zoneLabel } from '../core/models';
           </ng-template>
         </p-dialog>
 
+        <p-dialog header="Duplica vino" [(visible)]="duplicateOpen" [modal]="true" [style]="{ width: 'min(92vw, 380px)' }">
+          <label class="field"><span>Bottiglie da aggiungere</span><input type="number" name="duplicateCopies" inputmode="numeric" min="1" [max]="maxCopies" step="1" [(ngModel)]="duplicateCopies" /></label>
+          <label class="field"><span>Data acquisto</span><input type="date" name="duplicatePurchaseDate" [(ngModel)]="duplicatePurchaseDate" /></label>
+          <p class="hint">Le copie vanno in cantina con gli stessi dati e la stessa foto.</p>
+          <ng-template #footer>
+            <p-button label="Annulla" severity="secondary" [text]="true" (onClick)="duplicateOpen = false" />
+            <p-button label="Duplica" icon="pi pi-copy" [disabled]="!validCopies() || busy()" (onClick)="duplicate(w)" />
+          </ng-template>
+        </p-dialog>
+
         <p-dialog header="Eliminare il vino?" [(visible)]="deleteOpen" [modal]="true" [style]="{ width: 'min(92vw, 380px)' }">
           <p>«{{ w.name }}» verrà cancellato anche dall'archivio. L'operazione non è reversibile.</p>
           <ng-template #footer>
@@ -82,6 +93,10 @@ export class WineDetailComponent implements OnInit {
   drinkOpen = false;
   deleteOpen = false;
   drinkDate = today();
+  readonly maxCopies = 24;
+  duplicateOpen = false;
+  duplicateCopies: number | null = 1;
+  duplicatePurchaseDate = '';
 
   ngOnInit(): void {
     this.api.wine(Number(this.route.snapshot.paramMap.get('id'))).subscribe({
@@ -92,6 +107,33 @@ export class WineDetailComponent implements OnInit {
 
   specificationsText(wine: Wine): string {
     return wine.specifications.map(specificationLabel).join(' · ') || '—';
+  }
+
+  openDuplicate(wine: Wine): void {
+    this.duplicateCopies = 1;
+    // Un vino già bevuto che si duplica è di solito un nuovo acquisto.
+    this.duplicatePurchaseDate = wine.tasting_date ? today() : wine.purchase_date ?? '';
+    this.duplicateOpen = true;
+  }
+
+  validCopies(): boolean {
+    const copies = this.duplicateCopies;
+    return Number.isInteger(copies) && copies! >= 1 && copies! <= this.maxCopies;
+  }
+
+  duplicate(wine: Wine): void {
+    if (!this.validCopies()) {
+      return;
+    }
+    this.busy.set(true);
+    this.api.duplicate(wine.id, this.duplicateCopies!, this.duplicatePurchaseDate || null).subscribe({
+      next: ({ created }) => {
+        this.duplicateOpen = false;
+        this.busy.set(false);
+        this.notify('success', created === 1 ? 'Aggiunta 1 bottiglia in cantina' : `Aggiunte ${created} bottiglie in cantina`);
+      },
+      error: e => this.fail(e)
+    });
   }
 
   openDrink(): void {

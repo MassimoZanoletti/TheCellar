@@ -11,6 +11,7 @@ const SESSION_DAYS = 90;
 const MAX_LOGIN_FAILURES = 5;
 const LOCK_MINUTES = 15;
 const MAX_PHOTO_BYTES = 900000;
+const MAX_DUPLICATES = 24;
 const ZONE_SQL = "CASE WHEN w.category = 'spumante' THEN 'spumanti' WHEN w.category = 'passito' THEN 'passiti' "
     . "WHEN w.type = 'rosso' THEN 'rossi' WHEN w.type = 'rosa' THEN 'rosa' ELSE 'bianchi' END";
 const ZONES = ['rossi', 'rosa', 'bianchi', 'spumanti', 'passiti'];
@@ -332,6 +333,38 @@ function update_wine(int $id): void
     respond(find_wine($id));
 }
 
+function duplicate_wine(int $id): void
+{
+    find_wine($id);
+    $data = input();
+    $copies = $data['copies'] ?? null;
+    if (!is_int($copies) || $copies < 1 || $copies > MAX_DUPLICATES) {
+        throw new ApiError(422, 'Indica un numero di bottiglie da 1 a ' . MAX_DUPLICATES);
+    }
+    $purchaseDate = clean_date($data, 'purchase_date');
+
+    // Le copie sono bottiglie nuove: stanno in cantina anche se l'originale è stato bevuto.
+    $columns = implode(', ', array_diff(WINE_COLUMNS, ['purchase_date', 'tasting_date']));
+    $pdo = db();
+    $wine = $pdo->prepare("INSERT INTO cel_wines (purchase_date, tasting_date, $columns, created_at, updated_at) "
+        . "SELECT ?, NULL, $columns, ?, ? FROM cel_wines WHERE id = ?");
+    $photo = $pdo->prepare('INSERT INTO cel_wine_photos (wine_id, mime, data) SELECT ?, mime, data FROM cel_wine_photos WHERE wine_id = ?');
+    $timestamp = now();
+
+    $pdo->beginTransaction();
+    try {
+        for ($i = 0; $i < $copies; $i++) {
+            $wine->execute([$purchaseDate, $timestamp, $timestamp, $id]);
+            $photo->execute([(int) $pdo->lastInsertId(), $id]);
+        }
+        $pdo->commit();
+    } catch (Throwable $e) {
+        $pdo->rollBack();
+        throw $e;
+    }
+    respond(['created' => $copies], 201);
+}
+
 function set_tasting(int $id, ?string $date): void
 {
     find_wine($id);
@@ -447,6 +480,9 @@ function route(): void
             switch ($action) {
                 case '':
                     update_wine($id);
+                    break;
+                case 'duplicate':
+                    duplicate_wine($id);
                     break;
                 case 'drink':
                     $date = clean_tasting_date(input());
