@@ -51,7 +51,7 @@ Una bottiglia è in cantina quando `tasting_date` è `NULL`, altrimenti è bevut
 
 Un vino può averne più di una. Vengono sempre mostrate e salvate in quest'ordine:
 
-Classico, Riserva, Superiore, Nature/Pas Dosé, Extra Brut, Brut, Extra Dry, Dry, Demisec, Abboccato, Amabile, Dolce
+Classico, Riserva, Superiore, Orange, Nature/Pas Dosé, Extra Brut, Brut, Extra Dry, Dry, Demisec, Abboccato, Amabile, Dolce
 
 Nel database stanno nella colonna `specification`, separate da virgola. Il valore salvato per Nature/Pas Dosé è `nature`.
 

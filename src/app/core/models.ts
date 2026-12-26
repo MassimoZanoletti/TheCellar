@@ -43,7 +43,7 @@ export const ZONES: { id: Zone; label: string }[] = [
 
 export const DENOMINATIONS = ['Da tavola', 'IGT', 'DOC', 'DOCG', 'IGP', 'DOP'];
 export const SPECIFICATIONS = [
-  'classico', 'riserva', 'superiore', 'nature', 'extra brut', 'brut', 'extra dry', 'dry',
+  'classico', 'riserva', 'superiore', 'orange', 'nature', 'extra brut', 'brut', 'extra dry', 'dry',
   'demisec', 'abboccato', 'amabile', 'dolce'
 ];
 

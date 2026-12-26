@@ -69,7 +69,11 @@ function compareDrunkWines(a: Wine, b: Wine): number {
                   <span class="wine-thumb" [class]="'zone-' + wine.zone"><i class="pi pi-image"></i></span>
                 }
                 <span class="wine-text">
-                  <strong><span [class]="'wine-dot zone-' + wine.zone" role="img" [attr.aria-label]="zoneName(wine.zone)" [title]="zoneName(wine.zone)"></span>{{ wine.name }}</strong>
+                  <strong class="wine-title">
+                    <span [class]="'wine-dot zone-' + wine.zone" role="img" [attr.aria-label]="zoneName(wine.zone)" [title]="zoneName(wine.zone)"></span>
+                    <span class="wine-name">{{ wine.name }}</span>
+                    @if (wine.specifications.includes('orange')) { <em class="wine-tag">orange</em> }
+                  </strong>
                   <span>{{ wine.producer }}</span>
                   <small>
                     {{ wine.vintage || 's.a.' }}@if (wine.alcohol !== null) { · {{ wine.alcohol | number: '1.0-2' }}% vol }@if (wine.denomination || wine.denomination_name) { · {{ wine.denomination }} {{ wine.denomination_name }} }
@@ -106,7 +110,7 @@ export class WineListComponent {
       return this.wines();
     }
     return this.wines().filter(w =>
-      [w.name, w.producer, w.vintage, w.denomination, w.denomination_name, w.grapes, w.awards, w.notes]
+      [w.name, w.producer, w.vintage, w.denomination, w.denomination_name, w.grapes, w.awards, w.notes, w.specifications.join(' ')]
         .some(value => value?.toLocaleLowerCase('it').includes(q)));
   });
 

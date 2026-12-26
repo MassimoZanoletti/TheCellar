@@ -15,7 +15,7 @@ const MAX_DUPLICATES = 24;
 const ZONE_SQL = "CASE WHEN w.category = 'spumante' THEN 'spumanti' WHEN w.category = 'passito' THEN 'passiti' "
     . "WHEN w.type = 'rosso' THEN 'rossi' WHEN w.type = 'rosa' THEN 'rosa' ELSE 'bianchi' END";
 const ZONES = ['rossi', 'rosa', 'bianchi', 'spumanti', 'passiti'];
-const SPECIFICATIONS = ['classico', 'riserva', 'superiore', 'nature', 'extra brut', 'brut', 'extra dry', 'dry',
+const SPECIFICATIONS = ['classico', 'riserva', 'superiore', 'orange', 'nature', 'extra brut', 'brut', 'extra dry', 'dry',
     'demisec', 'abboccato', 'amabile', 'dolce'];
 const WINE_COLUMNS = ['purchase_date', 'tasting_date', 'producer', 'name', 'vintage', 'type', 'category',
     'denomination', 'denomination_name', 'alcohol', 'specification', 'grapes', 'awards', 'notes'];

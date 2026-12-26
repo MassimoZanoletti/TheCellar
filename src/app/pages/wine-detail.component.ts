@@ -33,13 +33,13 @@ import { specificationLabel, today, Wine, zoneLabel } from '../core/models';
         </div>
 
         <dl class="facts">
-          <div><dt>Annata</dt><dd>{{ w.vintage || '—' }}</dd></div>
           <div><dt>Tipologia</dt><dd class="cap">{{ w.type }}</dd></div>
           <div><dt>Categoria</dt><dd class="cap">{{ w.category }}</dd></div>
           <div><dt>Denominazione</dt><dd>{{ w.denomination || '—' }}</dd></div>
           <div><dt>Nome denominazione</dt><dd>{{ w.denomination_name || '—' }}</dd></div>
+          <div><dt>Annata</dt><dd>{{ w.vintage || '—' }}</dd></div>
           <div><dt>Gradazione</dt><dd>{{ w.alcohol !== null ? (w.alcohol | number: '1.0-2') + '% vol' : '—' }}</dd></div>
-          <div><dt>Specifiche</dt><dd class="cap">{{ specificationsText(w) }}</dd></div>
+          <div class="wide"><dt>Specifiche</dt><dd class="cap">{{ specificationsText(w) }}</dd></div>
           <div><dt>Data acquisto</dt><dd>{{ w.purchase_date ? (w.purchase_date | date: 'dd/MM/yyyy') : '—' }}</dd></div>
           <div><dt>Data assaggio</dt><dd>{{ w.tasting_date ? (w.tasting_date | date: 'dd/MM/yyyy') : '—' }}</dd></div>
           <div class="wide"><dt>Vitigni</dt><dd>{{ w.grapes || '—' }}</dd></div>
